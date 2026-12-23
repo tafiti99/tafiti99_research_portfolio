@@ -1,0 +1,11 @@
+"step","rule","n_before","n_after","n_affected"
+"R009","Duplicate row check (0 duplicates found)",202,202,0
+"R007","Normalize autopsy_no spacing to 'PM <digits>'",202,202,3
+"R008","Parse autopsy_date to ISO Date (0 parse failures expected)",202,202,0
+"R004","Recode NA in Section C binary injury checkboxes to 0 (Absent)",202,202,1
+"R001","Exclude cases with invalid/non-medicolegal manner_death (outside 1-4) per Proposal Sec 3.3",202,189,13
+"R002","Convert out-of-range cause_specific codes (outside 1-10) to NA",189,189,5
+"R003","Set cause_other to NA unless cause_specific == 10 (Other)",189,189,189
+"R006","Validate age_years within 0-120 years (out-of-range count)",189,189,0
+"R010","Standardize whitespace/casing in free-text notes",189,189,4
+"R005","Recalculate body_regions_calc (0-4) from Section C flags (mismatches vs raw manual D1)",189,189,20

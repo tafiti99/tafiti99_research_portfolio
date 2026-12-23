@@ -28,6 +28,7 @@ This repository houses end-to-end research projects covering:
 | Project Folder | Title / Topic | Methodology & Key Tools | Status |
 | :--- | :--- | :--- | :---: |
 | [**`01.Group_E_2026`**](./01.Group_E_2026/) | **Assessment of Knowledge & Socio-Cultural Factors Affecting Modern Contraceptive Use in Mkuranga District, Pwani Region** | Modified Poisson Regression (cPR & aPR), Sandwich SEs, Quarto, Flextable, R Pipeline | **Completed** |
+| [**`02_MNH_Medicolegal_Autopsies_2025`**](./02_MNH_Medicolegal_Autopsies_2025/) | **Patterns of Injuries and Causes of Death Among Medico-Legal Autopsies Conducted at Muhimbili National Hospital** | Retrospective Descriptive & Exact Fisher's Test, Cramér's V, Wilson 95% CIs, APA 7th Flextable & ggplot2, Dual Quarto (`.docx` + `.html`), 12-Point QA Pipeline | **Completed** |
 
 ---
 
@@ -39,6 +40,14 @@ This repository houses end-to-end research projects covering:
   - *Panel A*: Complete analytical sample evaluating sociodemographic and socio-cultural factors.
   - *Panel B*: Subgroup restricted to currently married or cohabiting women evaluating spousal dynamics, partner approval, and joint decision-making.
 - **Full Documentation & Pipeline**: See the dedicated [01.Group_E_2026 Project README](./01.Group_E_2026/README.md).
+
+---
+
+## 🔬 Featured Project Highlight: `02_MNH_Medicolegal_Autopsies_2025`
+
+- **Context**: Retrospective descriptive review of medico-legal autopsy records at the Department of Pathology, Muhimbili National Hospital (MNH), Dar es Salaam, Tanzania (`N = 202` intake records → `N = 189` verified analytical sample; valid cause of death `n = 182`).
+- **Methodological Rigor**: Implements a streamlined 00–07 modular `here` + `tidyverse` pipeline (gracefully omitting optional multivariable modeling per descriptive/bivariate protocol), Wilson score 95% CIs, multiple-response anatomical injury handling across 21 indicators and 4 regions, automatic **Exact Fisher's Test** (`8/8` sparse tables solved exactly) with Cramér's *V*, 5 APA 7th 300 DPI figures, automated 12-point Quality Assurance (`07_quality_assurance.R`), and dual-format Quarto reporting (`Chapter4_Results.docx` + `Chapter4_Results.html`).
+- **Full Documentation & Pipeline**: See the dedicated [02_MNH_Medicolegal_Autopsies_2025 Project README](./02_MNH_Medicolegal_Autopsies_2025/README.md).
 
 ---
 

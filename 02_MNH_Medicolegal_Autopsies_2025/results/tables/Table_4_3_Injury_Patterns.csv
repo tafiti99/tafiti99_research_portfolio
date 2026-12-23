@@ -1,0 +1,33 @@
+Anatomical Region / Injury Category,"Frequency, n (%)",95% CI (Wilson)
+Panel A: Major Anatomical Regions Injured (multiple-response),,
+   Head & Neck,147 (77.8%),71.3–83.1%
+   Extremities,88 (46.6%),39.6–53.7%
+   Chest,28 (14.8%),10.5–20.6%
+   Abdomen,23 (12.2%),8.2–17.6%
+Panel B: Specific Injury Indicators by Region (multiple-response),,
+   Skull fracture (Head & Neck),122 (64.6%),57.5–71.0%
+   Subdural hematoma (Head & Neck),77 (40.7%),34.0–47.9%
+   Brain parenchymal injury (Head & Neck),72 (38.1%),31.5–45.2%
+   Epidural hematoma (Head & Neck),24 (12.7%),8.7–18.2%
+   Intracerebral hemorrhage (Head & Neck),18 (9.5%),6.1–14.6%
+   Subarachnoid hemorrhage (Head & Neck),7 (3.7%),1.8–7.4%
+   Cervical spine / neck injury (Head & Neck),4 (2.1%),0.8–5.3%
+   Rib fracture(s) (Chest),21 (11.1%),7.4–16.4%
+   Hemothorax (Chest),15 (7.9%),4.9–12.7%
+   Lung injury (Chest),4 (2.1%),0.8–5.3%
+   Flail chest (Chest),2 (1.1%),0.3–3.8%
+   Pneumothorax (Chest),0 (0.0%),0.0–2.0%
+   Heart / great vessel injury (Chest),0 (0.0%),0.0–2.0%
+   Liver injury (Abdomen),11 (5.8%),3.3–10.1%
+   Gastrointestinal injury (Abdomen),9 (4.8%),2.5–8.8%
+   Spleen injury (Abdomen),8 (4.2%),2.2–8.1%
+   Other intra-abdominal bleeding (Abdomen),4 (2.1%),0.8–5.3%
+   Kidney injury (Abdomen),2 (1.1%),0.3–3.8%
+   Lower limb fracture(s) (Extremities),77 (40.7%),34.0–47.9%
+   Upper limb fracture(s) (Extremities),43 (22.8%),17.4–29.2%
+   Major limb vascular injury (Extremities),6 (3.2%),1.5–6.8%
+Panel C: Multi-Region Burden & Polytrauma (mutually exclusive),,
+   No major injury (0 regions),8 (4.2%),2.2–8.1%
+   Single region (1 region),101 (53.4%),46.3–60.4%
+   Two regions (2 regions),58 (30.7%),24.6–37.6%
+   Polytrauma (≥3 regions),22 (11.6%),7.8–17.0%

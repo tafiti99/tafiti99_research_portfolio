@@ -1,0 +1,144 @@
+---
+title: "Chapter Four: Results"
+subtitle: "Patterns of Injuries and Causes of Death Among Medico-Legal Autopsies Conducted at Muhimbili National Hospital"
+author: "TAFITI99 Research & Data Solutions"
+date: today
+format:
+  docx:
+    reference-doc: reference.docx
+    toc: false
+    number-sections: false
+  html:
+    toc: true
+    toc-depth: 3
+    theme: cosmo
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+library(here)
+library(tidyverse)
+library(flextable)
+
+source(here::here("R", "helper_functions.R"), encoding = "UTF-8")
+
+# Reporting layer ONLY: load verified RDS checkpoints (zero primary modeling here)
+res_desc <- load_checkpoint("results_03_descriptive.rds")
+res_biv  <- load_checkpoint("results_04_bivariate.rds")
+res_tf   <- load_checkpoint("results_06_tables_figures.rds")
+qa_rep   <- load_checkpoint("qa_07_validation_report.rds")
+
+# Convenience inline values (100% programmatic -- zero hardcoded numbers)
+n_imp       <- qa_rep$n_imported
+n_exc       <- qa_rep$n_excluded
+n_final     <- res_desc$n_analytical
+n_valid_cod <- res_desc$n_valid_cause
+n_miss_cod  <- n_final - n_valid_cod
+
+date_min_lbl <- format(res_desc$date_window$min_date, "%B %Y")
+date_max_lbl <- format(res_desc$date_window$max_date, "%B %Y")
+
+age_s       <- res_desc$age_summary
+male_row    <- res_desc$sex_table |> filter(category == "Male")
+female_row  <- res_desc$sex_table |> filter(category == "Female")
+top_age_grp <- res_desc$age_group_table |> arrange(desc(n)) |> slice(1)
+
+acc_row     <- res_desc$manner_table |> filter(category == "Accident")
+hom_row     <- res_desc$manner_table |> filter(category == "Homicide")
+rtc_row     <- res_desc$cause_table  |> slice(1)
+gun_row     <- res_desc$cause_table  |> slice(2)
+sharp_row   <- res_desc$cause_table  |> slice(3)
+
+top_reg     <- res_desc$region_table |> slice(1)
+sec_reg     <- res_desc$region_table |> slice(2)
+top_inj     <- res_desc$injury_table |> arrange(desc(n)) |> slice(1)
+poly_row    <- res_desc$injury_severity_table |> filter(str_detect(as.character(category), "Polytrauma"))
+single_row  <- res_desc$injury_severity_table |> filter(str_detect(as.character(category), "Single"))
+
+biv_tbl     <- res_biv$summary_table
+n_exact_f   <- sum(biv_tbl$method == "Fisher's exact test")
+n_mc_f      <- sum(str_detect(biv_tbl$method, "Monte Carlo"))
+fisher_note <- if (n_mc_f == 0L) {
+  "exact computation succeeded for all eight tables (zero Monte Carlo simulation required)"
+} else {
+  sprintf("exact computation succeeded for %d tables, with Monte Carlo simulation (B = 100,000) used for %d larger sparse tables", n_exact_f, n_mc_f)
+}
+sev_biv     <- biv_tbl |> filter(row_variable == "cause_specific", col_variable == "injury_severity")
+poly_biv    <- biv_tbl |> filter(row_variable == "cause_specific", col_variable == "polytrauma_status")
+head_biv    <- biv_tbl |> filter(col_variable == "region_head_neck_f")
+ext_biv     <- biv_tbl |> filter(col_variable == "region_extremities_f")
+chest_biv   <- biv_tbl |> filter(col_variable == "region_chest_f")
+abd_biv     <- biv_tbl |> filter(col_variable == "region_abdomen_f")
+sex_biv     <- biv_tbl |> filter(col_variable == "sex")
+age_biv     <- biv_tbl |> filter(col_variable == "age_group")
+```
+
+## 4.1 Introduction
+
+This chapter presents the quantitative findings from a retrospective descriptive review of medico-legal autopsy records conducted at the Department of Pathology, Muhimbili National Hospital (MNH), Dar es Salaam, Tanzania. Results are organized sequentially in alignment with the three specific study objectives: (1) demographic profile of deceased cases, (2) manner and specific causes of death, and (3) anatomical patterns of fatal injuries and polytrauma burden, followed by focused bivariate associations between causes of death, injury patterns, and demographic characteristics as specified in the study protocol.
+
+## 4.2 Case Selection and Eligibility Flow
+
+A total of `r n_imp` autopsy records spanning **`r date_min_lbl` to `r date_max_lbl`** were identified in the intake dataset. Following eligibility screening against the prespecified protocol criteria (Proposal Section 3.3), `r n_exc` records with invalid or non-medicolegal manner-of-death codes were excluded, yielding a final verified analytical sample of **N = `r n_final`** medico-legal autopsy cases. Within this analytical sample, `r n_valid_cod` cases had valid specific cause-of-death codes (`r n_miss_cod` had missing or invalid cause codes and are transparently excluded from cause-specific denominators). Figure 4.1 summarizes the case selection flow.
+
+![**Figure 4.1.** *Case selection and eligibility flow diagram for medico-legal autopsy records at Muhimbili National Hospital.*](../figures/Figure_4_1_Case_Flow.png){width=92%}
+
+## 4.3 Demographic Profile of Medico-Legal Autopsy Cases (Objective 1)
+
+Among the `r n_final` medico-legal autopsy cases included in the analysis, age was non-normally distributed (skewness = `r sprintf("%.2f", age_s$skewness)`; Shapiro–Wilk *W* = `r sprintf("%.3f", age_s$shapiro_w)`, *p* = `r fmt_p(age_s$shapiro_p)`). The median age was **`r sprintf("%.1f", age_s$median)` years** (interquartile range [IQR]: `r sprintf("%.1f", age_s$q1)`–`r sprintf("%.1f", age_s$q3)` years; range: `r age_s$min`–`r age_s$max` years). The largest age category was **`r as.character(top_age_grp$category)`**, accounting for `r top_age_grp$n_pct` of cases.
+
+Males accounted for the overwhelming majority of medico-legal autopsies at **`r male_row$n_pct`** (95% CI: `r male_row$ci_95`), compared with **`r female_row$n_pct`** (95% CI: `r female_row$ci_95`) for females, corresponding to a male-to-female ratio of **`r sprintf("%.2f", res_desc$male_to_female_ratio)`:1** (Table 4.1). Figure 4.2 illustrates the age–sex distribution across all five epidemiological age brackets.
+
+**Table 4.1.** *Demographic Profile of Medico-Legal Autopsy Cases at Muhimbili National Hospital (N = `r n_final`)*
+
+```{r show-table-4-1}
+res_tf$tables$table_4_1
+```
+
+![**Figure 4.2.** *Age–sex population pyramid of medico-legal autopsy cases at Muhimbili National Hospital (N = `r n_final`).*](../figures/Figure_4_2_Age_Sex_Pyramid.png){width=88%}
+
+## 4.4 Manner and Specific Causes of Death (Objective 2)
+
+Regarding the manner of death across all `r n_final` eligible cases (Table 4.2, Panel A), **accidental deaths** predominated at **`r acc_row$n_pct`** (95% CI: `r acc_row$ci_95`), followed by **homicide** at **`r hom_row$n_pct`** (95% CI: `r hom_row$ci_95`). Suicide and undetermined deaths accounted for smaller proportions.
+
+Among the `r n_valid_cod` cases with valid specific cause-of-death documentation (Table 4.2, Panel B; Figure 4.3), **`r as.character(rtc_row$category)`** was by far the leading specific cause, accounting for **`r rtc_row$n_pct`** (95% CI: `r rtc_row$ci_95`) of deaths. This was followed by **`r as.character(gun_row$category)`** (`r gun_row$n_pct`; 95% CI: `r gun_row$ci_95`) and **`r as.character(sharp_row$category)`** (`r sharp_row$n_pct`; 95% CI: `r sharp_row$ci_95`). Free-text narrative final causes in the mortuary summaries predominantly cited severe traumatic brain injury (TBI), hemorrhagic shock, and multiple injuries secondary to motor traffic accidents, while ancillary notes recorded alcohol intoxication in `r sum(res_desc$notes_summary$n[str_detect(res_desc$notes_summary$notes, "alcohol")])` cases. As a source-record data-quality note, manner of death and specific cause of death were preserved exactly as documented in the mortuary extraction dataset without retrospective reclassification, including a small number of cross-classification quirks between manner and mechanism.
+
+**Table 4.2.** *Distribution of Manner of Death and Specific Causes of Death Among Medico-Legal Autopsies*
+
+```{r show-table-4-2}
+res_tf$tables$table_4_2
+```
+
+![**Figure 4.3.** *Ranked specific causes of death with 95% Wilson confidence intervals among cases with valid cause documentation (n = `r n_valid_cod`).*](../figures/Figure_4_3_Causes_of_Death.png){width=90%}
+
+## 4.5 Anatomical Patterns of Fatal Injuries and Polytrauma Burden (Objective 3)
+
+Anatomical injury indicators in Section C of the extraction checklist were recorded on a multiple-response basis, as individual victims frequently sustained injuries across more than one region (Table 4.3). Overall, **`r top_reg$region`** was the most frequently injured anatomical region, documented in **`r top_reg$n_pct`** (95% CI: `r top_reg$ci_95`) of cases, followed by **`r sec_reg$region`** at **`r sec_reg$n_pct`** (95% CI: `r sec_reg$ci_95`). At the individual indicator level (Table 4.3, Panel B; Figure 4.4), **`r top_inj$label`** (`r top_inj$region`) was the single most frequent injury, present in **`r top_inj$n_pct`** of autopsies.
+
+When evaluated as mutually exclusive multi-region injury severity categories (Table 4.3, Panel C), **`r single_row$n_pct`** of victims sustained injuries confined to a single anatomical region, whereas **`r poly_row$n_pct`** (95% CI: `r poly_row$ci_95`) met the criterion for **polytrauma** (major injuries involving ≥3 anatomical regions).
+
+**Table 4.3.** *Anatomical Distribution of Fatal Injuries and Polytrauma Burden Among Medico-Legal Autopsies (N = `r n_final`)*
+
+```{r show-table-4-3}
+res_tf$tables$table_4_3
+```
+
+![**Figure 4.4.** *Frequency of 21 specific injury indicators grouped by anatomical region (multiple-response; N = `r n_final`).*](../figures/Figure_4_4_Injury_Patterns.png){width=92%}
+
+## 4.6 Bivariate Associations Between Causes of Death, Injury Patterns, and Demographics
+
+In accordance with Proposal Section 3.6, exploratory bivariate associations were evaluated across the `r n_valid_cod` cases with valid specific cause-of-death records (Table 4.4). Because >20% of expected cell counts were <5 across all eight contingency tables, **Fisher's exact test** was applied automatically (`r fisher_note`) alongside Cramér's *V* effect sizes.
+
+Statistically significant associations were observed between specific cause of death and both **injury severity** (Cramér's *V* = `r sprintf("%.3f", sev_biv$cramers_v)`, *p* = `r sev_biv$p_display`) and **polytrauma status** (Cramér's *V* = `r sprintf("%.3f", poly_biv$cramers_v)`, *p* = `r poly_biv$p_display`). Figure 4.5 displays the row-percentage distribution of injury severity across the top five specific causes of death. At the regional level, specific cause of death was significantly associated with **Head & Neck injury** (*V* = `r sprintf("%.3f", head_biv$cramers_v)`, *p* = `r head_biv$p_display`) and **Extremity injury** (*V* = `r sprintf("%.3f", ext_biv$cramers_v)`, *p* = `r ext_biv$p_display`), whereas no statistically significant association was detected for **Chest injury** (*p* = `r chest_biv$p_display`) or **Abdominal injury** (*p* = `r abd_biv$p_display`). Specific cause of death also varied significantly by **sex** (*V* = `r sprintf("%.3f", sex_biv$cramers_v)`, *p* = `r sex_biv$p_display`) and **age group** (*V* = `r sprintf("%.3f", age_biv$cramers_v)`, *p* = `r age_biv$p_display`). Given the retrospective descriptive mortuary design, these findings reflect observed distributional patterns rather than causal risk relationships.
+
+**Table 4.4.** *Bivariate Associations Between Specific Causes of Death, Anatomical Injury Patterns, and Demographics (n = `r n_valid_cod`)*
+
+```{r show-table-4-4}
+res_tf$tables$table_4_4
+```
+
+![**Figure 4.5.** *Heatmap of injury severity distribution (row percentages and counts) across the top five specific causes of death.*](../figures/Figure_4_5_Severity_Cause_Heatmap.png){width=90%}

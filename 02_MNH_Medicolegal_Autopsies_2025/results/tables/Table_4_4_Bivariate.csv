@@ -1,0 +1,12 @@
+Association Tested,Valid n,Test Method,Cramér's V,P-value
+Section A: Injury Severity & Polytrauma by Cause of Death,,,,
+   Injury Severity (0 / 1 / 2 / ≥3 regions) × Specific Cause of Death,182,Fisher's exact test,0.450,<0.001
+   Polytrauma Status (0 / 1–2 / ≥3 regions) × Specific Cause of Death,182,Fisher's exact test,0.533,<0.001
+Section B: Anatomical Region Involvement (Yes/No) by Cause of Death,,,,
+   Head & Neck Injury (Present vs. Absent) × Specific Cause of Death,182,Fisher's exact test,0.274,0.037
+   Chest Injury (Present vs. Absent) × Specific Cause of Death,182,Fisher's exact test,0.204,0.481
+   Abdominal Injury (Present vs. Absent) × Specific Cause of Death,182,Fisher's exact test,0.168,0.786
+   Extremity Injury (Present vs. Absent) × Specific Cause of Death,182,Fisher's exact test,0.300,0.007
+Section C: Specific Cause of Death by Demographic Profile,,,,
+   Specific Cause of Death × Sex (Male vs. Female),182,Fisher's exact test,0.316,0.009
+   Specific Cause of Death × Age Group (5 categories),182,Fisher's exact test,0.224,0.023
